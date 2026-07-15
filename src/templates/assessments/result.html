@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado | SGSI Assistant</title>
+</head>
+<body>
+
+    <h1>Resultado del diagnóstico</h1>
+
+    <p>
+        Organización:
+        <strong>{{ assessment.organization.name }}</strong>
+    </p>
+
+    <h2>
+        Nivel de madurez: {{ maturity_level }}
+    </h2>
+
+    <p>
+        Resultado general:
+        <strong>{{ maturity_percentage }} %</strong>
+    </p>
+
+    <h2>Respuestas registradas</h2>
+
+    <ul>
+        {% for answer in answers %}
+            <li>
+                <strong>{{ answer.question.text }}</strong><br>
+                Respuesta: {{ answer.get_value_display }}
+
+                {% if answer.comment %}
+                    <br>
+                    Comentario: {{ answer.comment }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        Este resultado constituye un diagnóstico preliminar.
+        Las recomendaciones deben ser validadas por el responsable del SGSI.
+    </p>
+
+    <a href="{% url 'assessments:start' %}">
+        Iniciar un nuevo diagnóstico
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        Volver al inicio
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnóstico | SGSI Assistant</title>
+</head>
+<body>
+
+    <h1>Diagnóstico del SGSI</h1>
+
+    <p>
+        Organización:
+        <strong>{{ assessment.organization.name }}</strong>
+    </p>
+
+    <p>
+    Progreso:
+    <strong>
+        {{ answered_count }} de {{ total_questions }} preguntas respondidas
+    </strong>
+</p>
+
+    {% if question %}
+
+        <h2>{{ question.get_section_display }}</h2>
+
+        <p>
+            {{ question.text }}
+        </p>
+
+{% if error %}
+    <p>
+        <strong>{{ error }}</strong>
+    </p>
+
+{% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>
+                <input type="radio" name="value" value="yes" required>
+                Sí
+            </label>
+
+            <label>
+                <input type="radio" name="value" value="partial">
+                Parcialmente
+            </label>
+
+            <label>
+                <input type="radio" name="value" value="no">
+                No
+            </label>
+
+            <label>
+                <input type="radio" name="value" value="unknown">
+                No sabe
+            </label>
+
+            <br><br>
+
+            <label for="comment">
+                Comentario:
+            </label>
+
+            <br>
+
+            <textarea
+                id="comment"
+                name="comment"
+                rows="4"
+                cols="50"
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Guardar y continuar
+            </button>
+        </form>
+
+    {% else %}
+
+        <p>
+            No existen preguntas activas.
+        </p>
+
+    {% endif %}
+
+</body>
+</html>

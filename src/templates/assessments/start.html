@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar diagnóstico | SGSI Assistant</title>
+</head>
+<body>
+
+    <h1>Iniciar diagnóstico</h1>
+
+    <p>
+        Seleccione la organización sobre la cual se realizará
+        el diagnóstico inicial del SGSI.
+    </p>
+
+    {% if organizations %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="organization">
+                Organización:
+            </label>
+
+            <select
+                id="organization"
+                name="organization"
+                required
+            >
+                <option value="">
+                    Seleccione una organización
+                </option>
+
+                {% for organization in organizations %}
+
+                    <option value="{{ organization.id }}">
+                        {{ organization.name }}
+                    </option>
+
+                {% endfor %}
+            </select>
+
+            <button type="submit">
+                Comenzar diagnóstico
+            </button>
+        </form>
+
+    {% else %}
+
+        <p>
+            No existen organizaciones activas registradas.
+        </p>
+
+    {% endif %}
+
+    <p>
+        <a href="/">
+            Volver al inicio
+        </a>
+    </p>
+
+</body>
+</html>
